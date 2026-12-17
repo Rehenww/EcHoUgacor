@@ -1,0 +1,17 @@
+{
+  "ui_open": {
+    "sounds": [
+      "echoui:ui_open"
+    ]
+  },
+  "ui_close": {
+    "sounds": [
+      "echoui:ui_close"
+    ]
+  },
+  "ui_click": {
+    "sounds": [
+      "echoui:ui_click"
+    ]
+  }
+}

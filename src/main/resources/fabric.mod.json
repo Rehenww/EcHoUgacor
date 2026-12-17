@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "echoui",
+  "version": "${version}",
+  "name": "EchoUI",
+  "description": "Premium GUI experience: animated menu, visual sound mixer, themes and presets. Client-side and lightweight.",
+  "authors": ["EchoUI"],
+  "license": "CC0-1.0",
+  "icon": "assets/echoui/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.echoui.EchoUiClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

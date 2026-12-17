@@ -1,0 +1,43 @@
+name: Build EchoUI
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mendukung 2 cara upload: file proyek biasa, ATAU satu file .zip saja
+      - name: Locate project
+        run: |
+          if [ -f build.gradle ]; then
+            echo "SRC_DIR=." >> "$GITHUB_ENV"
+          else
+            Z=$(ls *.zip | head -n 1)
+            mkdir -p _src
+            unzip -q "$Z" -d _src
+            D=$(dirname "$(find _src -name build.gradle | head -n 1)")
+            echo "SRC_DIR=$D" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.1.0"
+
+      - name: Build
+        working-directory: ${{ env.SRC_DIR }}
+        run: gradle build --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echoui-1.3.0
+          path: |
+            ${{ env.SRC_DIR }}/build/libs/*.jar
+            !${{ env.SRC_DIR }}/build/libs/*-sources.jar
